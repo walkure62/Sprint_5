@@ -12,15 +12,12 @@ class TestAddCard:
         
         driver.find_element(*MainPageLocators.add_item_button).click()
         wait.until(
-            EC.presence_of_all_elements_located((By.CLASS_NAME, 'homePage_modal__zSdUB'))
+            EC.presence_of_all_elements_located(MainPageLocators.need_for_authorization_modal)
         )
-        assert len(driver.find_elements(By.CLASS_NAME, 'homePage_modal__zSdUB')) > 0 and driver.find_element(By.XPATH, '//div[@class="homePage_modal__zSdUB"]//h1').text == 'Чтобы разместить объявление, авторизуйтесь'
+        assert len(driver.find_elements(*MainPageLocators.need_for_authorization_modal)) > 0 and driver.find_element(*MainPageLocators.need_for_authorization_modal_h1).text == 'Чтобы разместить объявление, авторизуйтесь'
         
     def test_add_card__existing_user(self, driver, registered_user, title, description, price):
         wait = WebDriverWait(driver, 10)
-        title = title
-        description = description
-        price = price
         
         driver.find_element(*MainPageLocators.login_and_registration_button).click()
         driver.find_element(*LoginLocators.email_input).send_keys(registered_user.get('email'))

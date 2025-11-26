@@ -11,6 +11,9 @@ class MainPageLocators:
     login_and_registration_button = (By.XPATH, '//button[text()="Вход и регистрация"]')
     SEARCH_INPUT = (By.XPATH, '//*[@id="root"]/div/div[2]/form/div[1]/div/div/input')
     add_item_button = (By.XPATH, '//button[text()="Разместить объявление"]')
+    need_for_authorization_modal = (By.CLASS_NAME, 'homePage_modal__zSdUB')
+    need_for_authorization_modal_h1 = (By.XPATH, '//div[@class="homePage_modal__zSdUB"]//h1')
+
     
 class RegistrationLocators:
     email_input = (By.NAME, 'email')

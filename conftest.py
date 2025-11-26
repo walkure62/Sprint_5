@@ -14,7 +14,7 @@ def test_user():
 @pytest.fixture    
 def registered_user():
     return {
-        'email': 'add_item@gmail.com',
+        'email': 'add_items@gmail.com',
         'password': '123'
     }
 
